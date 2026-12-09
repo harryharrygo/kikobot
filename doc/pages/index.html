@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080909" />
+    <meta
+      name="description"
+      content="KikoBot 是以 Bot 为核心的本地 AI 伙伴客户端，通过 ACP 协议直连本机 Codex、Claude Code、AGY 与 WorkBuddy，全程运行在你的桌面。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="./assets/mark.svg" />
+    <title>KikoBot · 与 Bot 对话，让本机 Agent 干活</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a href="#top" class="brand-link" aria-label="KikoBot 首页">
+          <img src="./assets/mark.svg" alt="" width="28" height="28" class="brand-mark" />
+          <span class="brand-wordmark">KikoBot</span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#stage">工作方式</a>
+          <a href="#routing">执行器</a>
+          <a href="#local">本地架构</a>
+          <a href="#ecosystem">生态接入</a>
+          <a href="#quickstart">本地启动</a>
+        </nav>
+
+        <a
+          href="https://github.com/harryharrygo/kikobot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-github"
+        >
+          GitHub
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ==================== CHAPTER 1: OBSIDIAN HERO + INTERACTIVE STAGE ==================== -->
+      <section class="hero-section" id="stage" aria-labelledby="heroTitle">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img src="./assets/hero-studio-bg.jpg" alt="" class="hero-bg-img" />
+          <div class="hero-bg-vignette"></div>
+          <div class="hero-mint-halo" id="heroHalo"></div>
+        </div>
+
+        <div class="hero-container">
+          <div class="hero-header">
+            <div class="hero-emblem" id="heroEmblem" aria-hidden="true">
+              <svg viewBox="0 0 512 512" width="76" height="76" fill="none">
+                <defs>
+                  <linearGradient id="he-bg" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#252A29" />
+                    <stop offset="50%" stop-color="#151817" />
+                    <stop offset="100%" stop-color="#0B0D0C" />
+                  </linearGradient>
+                  <linearGradient id="he-rim" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+                    <stop offset="40%" stop-color="#3BD8A5" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+                  </linearGradient>
+                  <linearGradient id="he-mh" x1="154" y1="112" x2="262" y2="234" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#45E3B0" />
+                    <stop offset="56%" stop-color="#2AD09A" />
+                    <stop offset="100%" stop-color="#1FBF8B" />
+                  </linearGradient>
+                  <linearGradient id="he-mb" x1="106" y1="238" x2="326" y2="408" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#3FDAA7" />
+                    <stop offset="56%" stop-color="#28CB95" />
+                    <stop offset="100%" stop-color="#1CB884" />
+                  </linearGradient>
+                  <linearGradient id="he-mf" x1="238" y1="264" x2="326" y2="402" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1FB584" />
+                    <stop offset="58%" stop-color="#159C70" />
+                    <stop offset="100%" stop-color="#108860" />
+                  </linearGradient>
+                  <linearGradient id="he-ch" x1="298" y1="122" x2="394" y2="226" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F7F9F8" />
+                    <stop offset="100%" stop-color="#C6D0CC" />
+                  </linearGradient>
+                  <linearGradient id="he-cb" x1="296" y1="232" x2="418" y2="402" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F0F4F2" />
+                    <stop offset="100%" stop-color="#BAC5C1" />
+                  </linearGradient>
+                  <clipPath id="he-mc">
+                    <path d="M100 322 C100 267 137 231 184 226 C225 222 258 238 291 263 C330 293 351 339 353 396 C329 382 304 375 277 375 C250 375 229 385 206 393 C190 398 172 398 151 398 H135 C115 398 100 383 100 363 Z" />
+                  </clipPath>
+                  <mask id="he-sep" maskUnits="userSpaceOnUse" x="80" y="210" width="360" height="210">
+                    <rect x="80" y="210" width="360" height="210" fill="#FFFFFF" />
+                    <path d="M293 248 C332 281 355 330 358 400" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" />
+                  </mask>
+                </defs>
+                <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#he-bg)" />
+                <rect x="18" y="18" width="476" height="476" rx="110" stroke="url(#he-rim)" stroke-width="4" />
+                <g transform="translate(-2 4)">
+                  <circle cx="342" cy="176" r="49" fill="url(#he-ch)" />
+                  <circle cx="206" cy="168" r="56" fill="url(#he-mh)" />
+                  <g id="heroEyes" transform="translate(214 163) rotate(-17)">
+                    <rect x="-20.5" y="-17.5" width="15" height="34" rx="7.5" fill="#101312" />
+                    <rect x="5.5" y="-15.5" width="13.5" height="30" rx="6.75" fill="#101312" />
+                  </g>
+                  <g mask="url(#he-sep)">
+                    <path d="M295 246 C317 232 339 227 362 229 C401 232 422 267 422 319 V363 C422 383 407 397 387 397 H353 C352 341 333 289 295 246 Z" fill="url(#he-cb)" />
+                    <path d="M100 322 C100 267 137 231 184 226 C225 222 258 238 291 263 C330 293 351 339 353 396 C329 382 304 375 277 375 C250 375 229 385 206 393 C190 398 172 398 151 398 H135 C115 398 100 383 100 363 Z" fill="url(#he-mb)" />
+                    <g clip-path="url(#he-mc)">
+                      <path d="M290 256 C326 286 347 329 352 379 L353 397 C329 382 304 375 277 375 C253 375 232 384 214 392 C219 348 238 302 267 273 C274 266 282 261 290 256 Z" fill="url(#he-mf)" opacity="0.95" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <h1 class="hero-title" id="heroTitle">
+              <span class="title-clause">与 Bot 对话，</span><span class="title-clause">让本机 Agent 干活</span>
+            </h1>
+            <p class="hero-subtitle">
+              把 Codex、Claude Code、AGY 与 WorkBuddy 交给专属 Bot，全程运行在本机。
+            </p>
+            <div class="hero-action">
+              <a href="#quickstart" class="primary-cta">本地一键启动</a>
+            </div>
+          </div>
+
+          <!-- Interactive Sculptural KikoBot Desktop Stage -->
+          <div class="stage-perspective">
+            <div class="stage-controls" role="tablist" aria-label="演示工作流切换">
+              <button
+                type="button"
+                role="tab"
+                class="seg-tab is-active"
+                aria-selected="true"
+                data-scene="refactor"
+              >
+                代码重构
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="seg-tab"
+                aria-selected="false"
+                data-scene="audit"
+              >
+                仓库巡检
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="seg-tab"
+                aria-selected="false"
+                data-scene="im"
+              >
+                IM 协同
+              </button>
+            </div>
+
+            <div class="app-stage" id="appStage" aria-live="polite">
+              <!-- Sidebar -->
+              <aside class="mock-sidebar" aria-label="机器人列表预览">
+                <div class="mock-sb-top">
+                  <div class="mock-traffic" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="mock-brand">
+                    <img src="./assets/mark.svg" alt="" width="20" height="20" />
+                    <span>KikoBot</span>
+                  </div>
+                </div>
+
+                <div class="mock-pinned is-selected" data-bot="kiko">
+                  <img src="./assets/mark.svg" alt="" width="44" height="44" class="mock-pinned-icon" />
+                  <span class="mock-pinned-label">Kiko</span>
+                </div>
+
+                <div class="mock-roster">
+                  <div class="mock-row" data-bot="engineer">
+                    <span class="mock-blob mock-blob--mint" aria-hidden="true"></span>
+                    <div class="mock-row-copy">
+                      <span class="mock-row-name">代码工程师</span>
+                      <span class="mock-row-sub">已绑定 Codex 与 Claude Code</span>
+                    </div>
+                  </div>
+                  <div class="mock-row" data-bot="analyst">
+                    <span class="mock-blob mock-blob--amber" aria-hidden="true"></span>
+                    <div class="mock-row-copy">
+                      <span class="mock-row-name">仓库巡检官</span>
+                      <span class="mock-row-sub">GitHub 连接器与 AGY</span>
+                    </div>
+                  </div>
+                  <div class="mock-row" data-bot="ops">
+                    <span class="mock-blob mock-blob--blue" aria-hidden="true"></span>
+                    <div class="mock-row-copy">
+                      <span class="mock-row-name">飞书值守群</span>
+                      <span class="mock-row-sub">3 位 Bot 协同接力</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-sb-foot">
+                  <span>连接应用</span>
+                  <span class="mock-sb-dot" aria-hidden="true"></span>
+                </div>
+              </aside>
+
+              <!-- Chat Canvas -->
+              <div class="mock-canvas">
+                <div class="mock-canvas-top">
+                  <div class="mock-center-pill">
+                    <img src="./assets/mark.svg" alt="" width="18" height="18" />
+                    <span id="stageBotName">Kiko</span>
+                  </div>
+                  <span class="mock-workspace-label" id="stageWorkspace">~/workspace/kikobot</span>
+                </div>
+
+                <div class="mock-stream" id="stageStream">
+                  <div class="mock-msg mock-msg--user">
+                    <p id="stageUserMsg">把支付回调模块的重试逻辑改成幂等实现，并补齐单元测试。</p>
+                  </div>
+
+                  <div class="mock-msg mock-msg--bot">
+                    <p class="mock-bot-lead" id="stageBotIntro">
+                      已定位到 3 个相关文件。这项任务适合交由本机 Codex 在当前工作区完成改造并运行测试。
+                    </p>
+
+                    <div class="mock-acp-panel">
+                      <div class="mock-acp-head">
+                        <span class="mock-acp-agent" id="stageAgentName">Codex · ACP 本地会话</span>
+                        <span class="mock-acp-state" id="stageAgentState">已完成 · 4.2s</span>
+                      </div>
+                      <pre class="mock-acp-trace" id="stageAgentTrace">read  backend/internal/pay/webhook.go
+edit  backend/internal/pay/webhook.go (+42 -11)
+bash  go test ./internal/pay/...  PASS (12/12)</pre>
+                    </div>
+
+                    <p class="mock-bot-reply" id="stageBotSummary">
+                      幂等键校验与事务锁已落盘，12 项回归测试全部通过。你可以直接在右侧工作区查看差异。
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mock-composer">
+                  <span class="mock-composer-hint" id="stageComposerHint">给 Kiko 发消息，或直接派发给本机 Codex</span>
+                  <span class="mock-send-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 2: GALLERY PORCELAIN ACP ROUTING ==================== -->
+      <section class="chapter-light routing-section" id="routing" aria-labelledby="routingTitle">
+        <div class="section-container">
+          <div class="section-head reveal">
+            <h2 class="section-title" id="routingTitle">一个对话界面，统筹你信任的执行器</h2>
+            <p class="section-desc">
+              每个 Bot 拥有独立的 Pi 原生运行时与人设。遇到复杂编码、调研或桌面任务时，Bot 会通过标准 ACP 协议把活交给最擅长的本机 Agent，无需你手动切换终端。
+            </p>
+          </div>
+
+          <div class="routing-switcher reveal" role="tablist" aria-label="选择 Bot 路由策略">
+            <button
+              type="button"
+              role="tab"
+              class="seg-tab seg-tab--light is-active"
+              aria-selected="true"
+              data-route="kiko"
+            >
+              全能主助手 Kiko
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="seg-tab seg-tab--light"
+              aria-selected="false"
+              data-route="engineer"
+            >
+              代码工程师
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="seg-tab seg-tab--light"
+              aria-selected="false"
+              data-route="workspace"
+            >
+              桌面协作者
+            </button>
+          </div>
+
+          <div class="routing-board reveal" id="routingBoard">
+            <!-- Left: Active Bot Identity -->
+            <div class="route-source">
+              <div class="route-bot-mark">
+                <img src="./assets/mark-light.svg" alt="KikoBot" width="48" height="48" />
+              </div>
+              <h3 class="route-subhead" id="routeBotTitle">Kiko</h3>
+              <p class="route-copy" id="routeBotDesc">
+                根据任务复杂度自动判断是否自主处理，或分派给本机专业执行器。
+              </p>
+              <p class="route-policy" id="routeBotPolicy">调度策略：自主判断，按擅长领域热复用 ACP 会话</p>
+            </div>
+
+            <!-- Center: Precision SVG Signal Beams -->
+            <div class="route-diagram" aria-hidden="true">
+              <svg viewBox="0 0 320 300" fill="none" class="route-svg" id="routeSvg">
+                <path class="route-wire" data-wire="codex" d="M 8 150 C 110 150, 150 42, 312 42" />
+                <path class="route-wire" data-wire="claude" d="M 8 150 C 118 150, 160 114, 312 114" />
+                <path class="route-wire" data-wire="agy" d="M 8 150 C 118 150, 160 186, 312 186" />
+                <path class="route-wire" data-wire="workbuddy" d="M 8 150 C 110 150, 150 258, 312 258" />
+
+                <path class="route-pulse" data-pulse="codex" d="M 8 150 C 110 150, 150 42, 312 42" />
+                <path class="route-pulse" data-pulse="claude" d="M 8 150 C 118 150, 160 114, 312 114" />
+                <path class="route-pulse" data-pulse="agy" d="M 8 150 C 118 150, 160 186, 312 186" />
+                <path class="route-pulse" data-pulse="workbuddy" d="M 8 150 C 110 150, 150 258, 312 258" />
+
+                <circle cx="8" cy="150" r="5" fill="#149A6E" />
+                <circle class="route-node" data-node="codex" cx="312" cy="42" r="4.5" />
+                <circle class="route-node" data-node="claude" cx="312" cy="114" r="4.5" />
+                <circle class="route-node" data-node="agy" cx="312" cy="186" r="4.5" />
+                <circle class="route-node" data-node="workbuddy" cx="312" cy="258" r="4.5" />
+              </svg>
+              <span class="route-protocol-caption">stdio JSON-RPC · ACP</span>
+            </div>
+
+            <!-- Right: 4 Local Worker Agents -->
+            <ul class="route-targets" aria-label="本机执行器列表">
+              <li class="route-agent is-lit" data-agent="codex">
+                <h3 class="route-agent-name">Codex</h3>
+                <p class="route-agent-role">复用本机登录态，专注代码重构、测试与脚手架生成</p>
+              </li>
+              <li class="route-agent is-lit" data-agent="claude">
+                <h3 class="route-agent-name">Claude Code</h3>
+                <p class="route-agent-role">长上下文跨文件架构分析与疑难排障</p>
+              </li>
+              <li class="route-agent" data-agent="agy">
+                <h3 class="route-agent-name">AGY</h3>
+                <p class="route-agent-role">多步骤自主研究、端到端工程实现与视觉自检</p>
+              </li>
+              <li class="route-agent" data-agent="workbuddy">
+                <h3 class="route-agent-name">WorkBuddy</h3>
+                <p class="route-agent-role">承接本机文档整理、日常事务与本地工具流</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 3: ARCHITECTURAL LOCAL-FIRST EDITORIAL ==================== -->
+      <section class="chapter-porcelain local-section" id="local" aria-labelledby="localTitle">
+        <div class="section-container">
+          <div class="editorial-grid">
+            <div class="editorial-media reveal">
+              <figure class="vault-figure">
+                <img
+                  src="./assets/local-vault.jpg"
+                  alt="深炭阳极氧化铝块静置于浅灰石材桌面，一道细薄薄荷绿光折射在倒角边缘，象征纯净可控的本地运行架构"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+
+            <div class="editorial-copy reveal">
+              <h2 class="section-title" id="localTitle">全量本机运行，把控制权留在桌面</h2>
+              <p class="section-desc">
+                没有云端中转，不需要 Docker 或外置数据库。KikoBot 以单个 Go 服务搭配 SQLite 落地在你的目录中，文件、会话与凭证始终只属于你。
+              </p>
+
+              <ul class="spec-list">
+                <li class="spec-item">
+                  <h3 class="spec-heading">独立 Pi 进程池与实时插话</h3>
+                  <p class="spec-body">
+                    每个 Bot 会话按需拉起独立的原生 Pi 进程，跨轮热复用、空闲自动释放；运行中随时发送指令插话纠偏，或一键中止。
+                  </p>
+                </li>
+                <li class="spec-item">
+                  <h3 class="spec-heading">工作区隔离与操作审批</h3>
+                  <p class="spec-body">
+                    每个机器人可绑定任意本机代码仓或资料目录，精细勾选读写与命令权限；高风险终端操作在对话内嵌卡片中确认后才执行。
+                  </p>
+                </li>
+                <li class="spec-item">
+                  <h3 class="spec-heading">支持多 Bot 建群与接力协作</h3>
+                  <p class="spec-body">
+                    把代码、数据与文档机器人拉进同一工作区群聊，输入 @ 呼叫指定角色分工接力，所有产物沉淀在本地共享目录。
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 4: OBSIDIAN ECOSYSTEM MATRIX ==================== -->
+      <section class="chapter-obsidian eco-section" id="ecosystem" aria-labelledby="ecoTitle">
+        <div class="section-container">
+          <div class="eco-header reveal">
+            <div>
+              <h2 class="section-title" id="ecoTitle">接入你的常用消息与工作生态</h2>
+              <p class="section-desc">
+                无需公网服务器或内网穿透，在配置中心完成一键登录与长连接接入，让桌面里的 Bot 随处响应。
+              </p>
+            </div>
+
+            <div class="eco-tabs" role="tablist" aria-label="生态能力分类">
+              <button
+                type="button"
+                role="tab"
+                class="seg-tab is-active"
+                aria-selected="true"
+                data-eco="channels"
+              >
+                IM 接入渠道
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="seg-tab"
+                aria-selected="false"
+                data-eco="connectors"
+              >
+                连接器与扩展
+              </button>
+            </div>
+          </div>
+
+          <div class="eco-grid reveal" id="ecoGrid" aria-live="polite">
+            <article class="eco-cell">
+              <h3 class="eco-name">飞书 WebSocket</h3>
+              <p class="eco-desc">本地直连飞书开放平台长连接，无需公网域名与回调服务器，单聊与群聊实时同步至对应 Bot 话题。</p>
+            </article>
+            <article class="eco-cell">
+              <h3 class="eco-name">钉钉 Stream</h3>
+              <p class="eco-desc">基于钉钉官方 Stream 协议免穿透接入，外部消息直接驱动本机 Pi 与 ACP 执行器干活并回传结果。</p>
+            </article>
+            <article class="eco-cell">
+              <h3 class="eco-name">企业微信智能机器人</h3>
+              <p class="eco-desc">通过官方 WebSocket 长连接双向互通，在工作群里直接调用你本机已配置好的代码仓与分析能力。</p>
+            </article>
+            <article class="eco-cell">
+              <h3 class="eco-name">Telegram 长轮询</h3>
+              <p class="eco-desc">填入 Bot Token 即刻启动长轮询接入，出门在外也能在手机上安排家里或办公室电脑上的 Agent 完成任务。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 5: QUICK START FINALE ==================== -->
+      <section class="chapter-finale start-section" id="quickstart" aria-labelledby="startTitle">
+        <div class="section-container start-inner reveal">
+          <img src="./assets/mark.svg" alt="" width="64" height="64" class="start-logo" />
+          <h2 class="section-title" id="startTitle">三十秒，在你的电脑上跑起来</h2>
+          <p class="section-desc start-desc">
+            只需 Go 1.24+ 与 Node 22+（若系统 Node 版本偏低，启动脚本会自动在本地目录准备好独立运行时，不污染系统环境）。
+          </p>
+
+          <div class="terminal-dock">
+            <pre class="terminal-code" id="startCmd">git clone https://github.com/harryharrygo/kikobot.git
+cd kikobot &amp;&amp; ./start.sh</pre>
+            <button type="button" class="copy-btn" id="copyBtn" aria-live="polite">
+              复制命令
+            </button>
+          </div>
+
+          <p class="start-footnote">
+            启动后浏览器打开 <code class="inline-code">http://127.0.0.1:19090</code>，在左下角配置中心添加任意模型（DeepSeek、OpenAI、Claude、通义千问或本地 Ollama）即可开始对话。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/mark.svg" alt="" width="22" height="22" />
+          <span>KikoBot</span>
+        </div>
+        <p class="footer-meta">面向个人与开发者的本地 AI 机器人客户端，开源托管于 GitHub。</p>
+        <div class="footer-links">
+          <a href="#stage">工作方式</a>
+          <a href="#routing">执行器</a>
+          <a href="#local">本地架构</a>
+          <a href="https://github.com/harryharrygo/kikobot" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

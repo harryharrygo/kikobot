@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="kb-logo-l-title kb-logo-l-desc">
+  <title id="kb-logo-l-title">KikoBot Logo (Porcelain Light)</title>
+  <desc id="kb-logo-l-desc">Evolved KikoBot companion mark on a crisp porcelain squircle preserving the original mint-emerald and deep charcoal palette.</desc>
+
+  <defs>
+    <linearGradient id="kb-bg-light" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F4F3"/>
+    </linearGradient>
+
+    <linearGradient id="kb-mint-head-l" x1="154" y1="112" x2="262" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3FE0AC"/>
+      <stop offset="56%" stop-color="#29CE98"/>
+      <stop offset="100%" stop-color="#1EBC88"/>
+    </linearGradient>
+
+    <linearGradient id="kb-mint-body-l" x1="106" y1="238" x2="326" y2="408" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BD8A5"/>
+      <stop offset="56%" stop-color="#26CA94"/>
+      <stop offset="100%" stop-color="#1CB884"/>
+    </linearGradient>
+
+    <linearGradient id="kb-mint-fold-l" x1="238" y1="264" x2="326" y2="402" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1FB584"/>
+      <stop offset="58%" stop-color="#159F73"/>
+      <stop offset="100%" stop-color="#128C65"/>
+    </linearGradient>
+
+    <!-- Exact original Kiko Deep Charcoal companion -->
+    <linearGradient id="kb-char-head" x1="298" y1="122" x2="394" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#282D2C"/>
+      <stop offset="100%" stop-color="#101312"/>
+    </linearGradient>
+
+    <linearGradient id="kb-char-body" x1="296" y1="232" x2="418" y2="402" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#252A29"/>
+      <stop offset="100%" stop-color="#0E1110"/>
+    </linearGradient>
+
+    <clipPath id="kb-mint-body-clip-l">
+      <path d="M100 322 C100 267 137 231 184 226 C225 222 258 238 291 263 C330 293 351 339 353 396 C329 382 304 375 277 375 C250 375 229 385 206 393 C190 398 172 398 151 398 H135 C115 398 100 383 100 363 Z"/>
+    </clipPath>
+
+    <mask id="kb-arc-sep-l" maskUnits="userSpaceOnUse" x="80" y="210" width="360" height="210">
+      <rect x="80" y="210" width="360" height="210" fill="#FFFFFF"/>
+      <path d="M293 248 C332 281 355 330 358 400" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round"/>
+    </mask>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#kb-bg-light)"/>
+  <rect x="18" y="18" width="476" height="476" rx="110" stroke="#101312" stroke-opacity="0.08" stroke-width="4"/>
+
+  <g transform="translate(-2 4)">
+    <circle cx="342" cy="176" r="49" fill="url(#kb-char-head)"/>
+
+    <circle cx="206" cy="168" r="56" fill="url(#kb-mint-head-l)"/>
+    <g transform="translate(214 163) rotate(-17)">
+      <rect x="-20.5" y="-17.5" width="15" height="34" rx="7.5" fill="#101312"/>
+      <rect x="5.5" y="-15.5" width="13.5" height="30" rx="6.75" fill="#101312"/>
+    </g>
+
+    <g mask="url(#kb-arc-sep-l)">
+      <path
+        d="M295 246 C317 232 339 227 362 229 C401 232 422 267 422 319 V363 C422 383 407 397 387 397 H353 C352 341 333 289 295 246 Z"
+        fill="url(#kb-char-body)"
+      />
+      <path
+        d="M100 322 C100 267 137 231 184 226 C225 222 258 238 291 263 C330 293 351 339 353 396 C329 382 304 375 277 375 C250 375 229 385 206 393 C190 398 172 398 151 398 H135 C115 398 100 383 100 363 Z"
+        fill="url(#kb-mint-body-l)"
+      />
+      <g clip-path="url(#kb-mint-body-clip-l)">
+        <path
+          d="M290 256 C326 286 347 329 352 379 L353 397 C329 382 304 375 277 375 C253 375 232 384 214 392 C219 348 238 302 267 273 C274 266 282 261 290 256 Z"
+          fill="url(#kb-mint-fold-l)"
+          opacity="0.95"
+        />
+      </g>
+    </g>
+  </g>
+</svg>
