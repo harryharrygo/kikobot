@@ -1,0 +1,8 @@
+{
+  "name": "kikobot-pi-runtime",
+  "private": true,
+  "description": "Pinned upstream Pi coding agent runtime for KikoBot",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.5.2"
+  }
+}

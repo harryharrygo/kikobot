@@ -1,0 +1,222 @@
+/*
+ * KikoBot Design Tokens — Exact Grok Bot Desktop Matte Carbon Aesthetic
+ * Default: Dark (#0E0E0E sidebar, #121212 canvas, #1F1F1F pills, #232323 bot bubble, #3C3C3C user bubble, #4F9AFF accent)
+ * Optional: Light mode toggleable from Settings Center
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --kb-bg-sidebar: #0e0e0e;
+  --kb-bg-canvas: #121212;
+  --kb-bg-surface: #1b1b1b;
+  --kb-bg-pill: #1f1f1f;
+  --kb-bg-pill-hover: #282828;
+  --kb-bg-pill-active: #2e2e2e;
+  --kb-bg-subtle: #191919;
+  --kb-bg-muted: #262626;
+  --kb-bg-hover: rgba(255, 255, 255, 0.055);
+  --kb-bg-active: #202020;
+
+  /* iMessage-style Grok Bot message bubbles */
+  --kb-bg-bot-bubble: #232323;
+  --kb-bg-user-bubble: #3c3c3c;
+  --kb-bg-composer: #1f1f1f;
+  --kb-bg-composer-btn: #2c2c2c;
+  --kb-bg-composer-btn-hover: #383838;
+  --kb-bg-code: #171717;
+  --kb-bg-terminal: #0a0a0a;
+
+  /* Hairline borders sampled from Grok Bot */
+  --kb-border-divider: rgba(255, 255, 255, 0.055);
+  --kb-border-hairline: rgba(255, 255, 255, 0.065);
+  --kb-border-subtle: rgba(255, 255, 255, 0.095);
+  --kb-border-strong: rgba(255, 255, 255, 0.19);
+  --kb-border-pill: rgba(255, 255, 255, 0.085);
+  --kb-border-composer: rgba(255, 255, 255, 0.095);
+  --kb-border-composer-focus: rgba(255, 255, 255, 0.2);
+
+  /* Crisp soft-white & calm matte gray typography */
+  --kb-text-primary: #efefef;
+  --kb-text-bubble: #eaeaea;
+  --kb-text-user-bubble: #f4f4f4;
+  --kb-text-secondary: #b3b3b3;
+  --kb-text-muted: #7c7c7c;
+  --kb-text-placeholder: #686868;
+
+  /* Signature Grok Bot white send circle & cobalt blue status/CTA */
+  --kb-cta-bg: #ffffff;
+  --kb-cta-hover: #ebebeb;
+  --kb-cta-text: #121212;
+
+  --kb-blue: #3b89f6;
+  --kb-blue-bright: #4f9aff;
+  --kb-blue-hover: #2d7be8;
+  --kb-blue-soft: rgba(79, 154, 255, 0.16);
+  --kb-star: #e89624;
+
+  --kb-accent: #4f9aff;
+  --kb-accent-hover: #3b89f6;
+  --kb-accent-soft: rgba(79, 154, 255, 0.14);
+  --kb-accent-border: rgba(79, 154, 255, 0.34);
+  --kb-link: #6cb0ff;
+
+  --kb-mint: #2ec492;
+  --kb-mint-soft: rgba(46, 196, 146, 0.14);
+  --kb-warn: #f5a623;
+  --kb-warn-soft: rgba(245, 166, 35, 0.14);
+  --kb-danger: #f26868;
+  --kb-danger-soft: rgba(242, 104, 104, 0.13);
+
+  /* Native macOS SF Pro + PingFang SC typography (exact Electron desktop match) */
+  --kb-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Inter", "Microsoft YaHei", sans-serif;
+  --kb-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --kb-radius-sm: 8px;
+  --kb-radius-md: 12px;
+  --kb-radius-lg: 18px;
+  --kb-radius-bubble: 18px;
+  --kb-radius-user-bubble: 20px;
+
+  --kb-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --kb-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.38);
+  --kb-shadow-md: 0 12px 36px rgba(0, 0, 0, 0.56);
+  --kb-shadow-pill: 0 4px 20px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --kb-top-fade: linear-gradient(180deg, #121212 0%, rgba(18, 18, 18, 0.88) 46%, rgba(18, 18, 18, 0) 100%);
+  --kb-bottom-fade: linear-gradient(180deg, rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 0.92) 38%, #121212 100%);
+  --kb-sb-bottom-fade: linear-gradient(180deg, rgba(14, 14, 14, 0) 0%, #0e0e0e 72%);
+  --kb-glass-pill: rgba(31, 31, 31, 0.86);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --kb-bg-sidebar: #f3f3f4;
+  --kb-bg-canvas: #ffffff;
+  --kb-bg-surface: #ffffff;
+  --kb-bg-pill: #efefef;
+  --kb-bg-pill-hover: #e5e5e7;
+  --kb-bg-pill-active: #dcdce0;
+  --kb-bg-subtle: #f5f5f7;
+  --kb-bg-muted: #ebebee;
+  --kb-bg-hover: rgba(0, 0, 0, 0.045);
+  --kb-bg-active: #e6e6e9;
+
+  --kb-bg-bot-bubble: #efefef;
+  --kb-bg-user-bubble: #1c1c1e;
+  --kb-bg-composer: #f4f4f6;
+  --kb-bg-composer-btn: #e5e5e8;
+  --kb-bg-composer-btn-hover: #d8d8dc;
+  --kb-bg-code: #e7e7ea;
+  --kb-bg-terminal: #121212;
+
+  --kb-border-divider: rgba(0, 0, 0, 0.07);
+  --kb-border-hairline: rgba(0, 0, 0, 0.07);
+  --kb-border-subtle: rgba(0, 0, 0, 0.11);
+  --kb-border-strong: rgba(0, 0, 0, 0.22);
+  --kb-border-pill: rgba(0, 0, 0, 0.08);
+  --kb-border-composer: rgba(0, 0, 0, 0.09);
+  --kb-border-composer-focus: rgba(0, 0, 0, 0.24);
+
+  --kb-text-primary: #111113;
+  --kb-text-bubble: #141416;
+  --kb-text-user-bubble: #ffffff;
+  --kb-text-secondary: #48484d;
+  --kb-text-muted: #76767d;
+  --kb-text-placeholder: #9a9aa2;
+
+  --kb-cta-bg: #111113;
+  --kb-cta-hover: #2c2c30;
+  --kb-cta-text: #ffffff;
+
+  --kb-blue: #2f7df4;
+  --kb-blue-bright: #3b89f6;
+  --kb-blue-hover: #1e6be0;
+  --kb-blue-soft: rgba(47, 125, 244, 0.13);
+  --kb-star: #e89624;
+
+  --kb-accent: #2f7df4;
+  --kb-accent-hover: #1e6be0;
+  --kb-accent-soft: rgba(47, 125, 244, 0.1);
+  --kb-accent-border: rgba(47, 125, 244, 0.28);
+  --kb-link: #1d6ce0;
+
+  --kb-mint: #10b981;
+  --kb-mint-soft: rgba(16, 185, 129, 0.12);
+  --kb-warn: #d97706;
+  --kb-warn-soft: rgba(245, 158, 11, 0.12);
+  --kb-danger: #dc2626;
+  --kb-danger-soft: rgba(239, 68, 68, 0.1);
+
+  --kb-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Inter", "Microsoft YaHei", sans-serif;
+  --kb-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --kb-radius-sm: 8px;
+  --kb-radius-md: 12px;
+  --kb-radius-lg: 18px;
+  --kb-radius-bubble: 18px;
+  --kb-radius-user-bubble: 20px;
+
+  --kb-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --kb-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --kb-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --kb-shadow-pill: 0 4px 18px rgba(0, 0, 0, 0.08);
+  --kb-top-fade: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 46%, rgba(255, 255, 255, 0) 100%);
+  --kb-bottom-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.92) 38%, #ffffff 100%);
+  --kb-sb-bottom-fade: linear-gradient(180deg, rgba(243, 243, 244, 0) 0%, #f3f3f4 72%);
+  --kb-glass-pill: rgba(242, 242, 245, 0.88);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--kb-bg-canvas);
+  color: var(--kb-text-primary);
+  font-family: var(--kb-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.n-config-provider {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
