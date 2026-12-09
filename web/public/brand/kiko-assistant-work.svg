@@ -1,33 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="Kiko Working">
   <defs>
-    <linearGradient id="kw-body" x1="34" y1="22" x2="94" y2="106" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#E6E6EC"/>
+    <linearGradient id="kw-mint" x1="28" y1="20" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4EEAB8"/>
+      <stop offset="52%" stop-color="#29D19A"/>
+      <stop offset="100%" stop-color="#14A375"/>
     </linearGradient>
-    <linearGradient id="kw-mint" x1="80" y1="76" x2="110" y2="106" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4CF5BC"/>
-      <stop offset="100%" stop-color="#12B886"/>
+    <linearGradient id="kw-shine" x1="64" y1="18" x2="64" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <mask id="kw-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <rect width="128" height="128" fill="#FFFFFF"/>
-      <circle cx="94" cy="92" r="18.5" fill="#000000"/>
-    </mask>
   </defs>
-  <g mask="url(#kw-cut)">
-    <path
-      d="M62 18 C90 18 108 35 108 64 C108 93 90 110 62 110 C34 110 17 93 17 64 C17 35 34 18 62 18 Z"
-      transform="rotate(-4 62.5 64)"
-      fill="url(#kw-body)"
-    />
-  </g>
-  <!-- Focused happy active eyes -->
-  <g transform="translate(72 52) rotate(-18)">
-    <rect x="-12" y="-11.5" width="9" height="22" rx="4.5" fill="#101012"/>
-    <rect x="4.5" y="-10.5" width="7.8" height="19.5" rx="3.9" fill="#101012"/>
-  </g>
-  <circle cx="94" cy="92" r="14" fill="url(#kw-mint)"/>
   <path
-    d="M94 83.2 C94.7 88.8 97.2 91.3 102.8 92 C97.2 92.7 94.7 95.2 94 100.8 C93.3 95.2 90.8 92.7 85.2 92 C90.8 91.3 93.3 88.8 94 83.2 Z"
-    fill="#FFFFFF"
+    d="M64 16 C93 16 112 34 112 64 C112 94 93 112 64 112 C35 112 16 94 16 64 C16 34 35 16 64 16 Z"
+    transform="rotate(-4 64 64)"
+    fill="url(#kw-mint)"
   />
+  <path
+    d="M64 16 C93 16 112 34 112 64 C112 94 93 112 64 112 C35 112 16 94 16 64 C16 34 35 16 64 16 Z"
+    transform="rotate(-4 64 64)"
+    fill="url(#kw-shine)"
+  />
+  <g transform="translate(74 54) rotate(-14)">
+    <rect x="-13" y="-12" width="9.5" height="23" rx="4.75" fill="#101312"/>
+    <rect x="4.5" y="-11" width="8.2" height="20.5" rx="4.1" fill="#101312"/>
+  </g>
 </svg>

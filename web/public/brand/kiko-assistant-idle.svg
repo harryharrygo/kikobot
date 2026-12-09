@@ -1,32 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="Kiko">
   <defs>
-    <linearGradient id="ki-body" x1="34" y1="22" x2="94" y2="106" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#E8E8ED"/>
+    <!-- Preserved original Kiko mint-emerald palette evolved into GrokBot smooth organic silhouette -->
+    <linearGradient id="ki-mint" x1="28" y1="20" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48E5B3"/>
+      <stop offset="52%" stop-color="#27CC96"/>
+      <stop offset="100%" stop-color="#15A678"/>
     </linearGradient>
-    <linearGradient id="ki-mint" x1="82" y1="78" x2="108" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3AF0B3"/>
-      <stop offset="100%" stop-color="#0FA977"/>
+    <linearGradient id="ki-shine" x1="64" y1="18" x2="64" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <mask id="ki-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <rect width="128" height="128" fill="#FFFFFF"/>
-      <circle cx="94" cy="92" r="17.5" fill="#000000"/>
-    </mask>
   </defs>
-  <g mask="url(#ki-cut)">
-    <path
-      d="M62 18 C90 18 108 35 108 64 C108 93 90 110 62 110 C34 110 17 93 17 64 C17 35 34 18 62 18 Z"
-      transform="rotate(-7 62.5 64)"
-      fill="url(#ki-body)"
-    />
-  </g>
-  <g transform="translate(71 54) rotate(-22)">
-    <rect x="-12" y="-10.5" width="9" height="20" rx="4.5" fill="#101012"/>
-    <rect x="4.5" y="-9.5" width="7.8" height="17.5" rx="3.9" fill="#101012"/>
-  </g>
-  <circle cx="94" cy="92" r="13" fill="url(#ki-mint)"/>
   <path
-    d="M94 84.5 C94.6 89.2 96.8 91.4 101.5 92 C96.8 92.6 94.6 94.8 94 99.5 C93.4 94.8 91.2 92.6 86.5 92 C91.2 91.4 93.4 89.2 94 84.5 Z"
-    fill="#FFFFFF"
+    d="M64 16 C93 16 112 34 112 64 C112 94 93 112 64 112 C35 112 16 94 16 64 C16 34 35 16 64 16 Z"
+    transform="rotate(-7 64 64)"
+    fill="url(#ki-mint)"
   />
+  <path
+    d="M64 16 C93 16 112 34 112 64 C112 94 93 112 64 112 C35 112 16 94 16 64 C16 34 35 16 64 16 Z"
+    transform="rotate(-7 64 64)"
+    fill="url(#ki-shine)"
+  />
+  <g transform="translate(72 56) rotate(-18)">
+    <rect x="-13" y="-11" width="9.5" height="21.5" rx="4.75" fill="#101312"/>
+    <rect x="4.5" y="-10" width="8.2" height="19" rx="4.1" fill="#101312"/>
+  </g>
 </svg>
