@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+let uidSeq = 0;
+
 const props = withDefaults(
   defineProps<{
     name: string;
@@ -23,7 +25,11 @@ const props = withDefaults(
   },
 );
 
+const uid = `kbav-${++uidSeq}`;
+
 type BlobShape =
+  | 'kiko-brand'
+  | 'kiko-mint'
   | 'circle'
   | 'pill'
   | 'drop'
@@ -46,13 +52,17 @@ interface CharacterSpec {
 
 const PRESET_MAP: Record<string, CharacterSpec> = {
   kiko: {
-    shape: 'circle',
-    fill: '#F5F5F5',
-    eyeColor: '#111111',
-    isWhite: true,
-    eyeShiftX: 4.2,
-    eyeShiftY: -3.2,
-    eyeTilt: -26,
+    shape: 'kiko-brand',
+    fill: '#28CB95',
+    eyeColor: '#101312',
+  },
+  'kiko-mint': {
+    shape: 'kiko-mint',
+    fill: '#27CC96',
+    eyeColor: '#101312',
+    eyeShiftX: 3.4,
+    eyeShiftY: -2.4,
+    eyeTilt: -18,
   },
   'cn-v2-01': {
     shape: 'pill',
@@ -152,7 +162,7 @@ const PRESET_MAP: Record<string, CharacterSpec> = {
   },
 };
 
-const FALLBACK_KEYS = Object.keys(PRESET_MAP).filter((k) => k !== 'kiko');
+const FALLBACK_KEYS = Object.keys(PRESET_MAP).filter((k) => k !== 'kiko' && k !== 'kiko-mint');
 
 const spec = computed<CharacterSpec>(() => {
   if (props.isDefault && (!props.avatar || props.avatar === 'kiko')) {
@@ -170,6 +180,8 @@ const spec = computed<CharacterSpec>(() => {
   return PRESET_MAP[key]!;
 });
 
+const isSmallOptical = computed(() => props.size === 'xs');
+
 const eyeTransform = computed(() => {
   const tx = spec.value.eyeShiftX ?? 2;
   const ty = spec.value.eyeShiftY ?? -1;
@@ -184,7 +196,132 @@ const eyeTransform = computed(() => {
     :class="[`gb-av--${size}`, { 'is-busy': busy, 'is-white': spec.isWhite }]"
     :title="name"
   >
-    <svg viewBox="0 0 48 48" class="gb-av-svg" aria-hidden="true">
+    <!-- Evolved KikoBot Dual-Companion Brand Mark (Mint-Emerald Kiko + Adaptive Companion) -->
+    <svg
+      v-if="spec.shape === 'kiko-brand'"
+      :viewBox="isSmallOptical ? '90 88 342 342' : '85 80 352 352'"
+      class="gb-av-svg gb-av-kiko"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient :id="`${uid}-mh`" x1="154" y1="112" x2="262" y2="234" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#45E3B0" />
+          <stop offset="56%" stop-color="#2AD09A" />
+          <stop offset="100%" stop-color="#1FBF8B" />
+        </linearGradient>
+        <linearGradient :id="`${uid}-mb`" x1="106" y1="238" x2="326" y2="408" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#3FDAA7" />
+          <stop offset="56%" stop-color="#28CB95" />
+          <stop offset="100%" stop-color="#1CB884" />
+        </linearGradient>
+        <linearGradient :id="`${uid}-mf`" x1="238" y1="264" x2="326" y2="402" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1FB584" />
+          <stop offset="58%" stop-color="#159C70" />
+          <stop offset="100%" stop-color="#108860" />
+        </linearGradient>
+        <linearGradient :id="`${uid}-ch`" x1="298" y1="122" x2="394" y2="226" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" class="kb-comp-h0" />
+          <stop offset="100%" class="kb-comp-h1" />
+        </linearGradient>
+        <linearGradient :id="`${uid}-cb`" x1="296" y1="232" x2="418" y2="402" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" class="kb-comp-b0" />
+          <stop offset="100%" class="kb-comp-b1" />
+        </linearGradient>
+        <clipPath :id="`${uid}-mc`">
+          <path d="M100 322 C100 267 137 231 184 226 C225 222 258 238 291 263 C330 293 351 339 353 396 C329 382 304 375 277 375 C250 375 229 385 206 393 C190 398 172 398 151 398 H135 C115 398 100 383 100 363 Z" />
+        </clipPath>
+        <mask :id="`${uid}-sep`" maskUnits="userSpaceOnUse" x="80" y="210" width="360" height="210">
+          <rect x="80" y="210" width="360" height="210" fill="#FFFFFF" />
+          <path
+            d="M293 248 C332 281 355 330 358 400"
+            fill="none"
+            stroke="#000000"
+            :stroke-width="isSmallOptical ? 20 : 15"
+            stroke-linecap="round"
+          />
+        </mask>
+      </defs>
+
+      <!-- Right Companion Head -->
+      <circle cx="342" cy="176" r="49" :fill="`url(#${uid}-ch)`" />
+
+      <!-- Left Front Kiko Mint Head with GrokBot Expressive Tilted Pill Eyes -->
+      <circle cx="206" cy="168" r="56" :fill="`url(#${uid}-mh)`" />
+      <g transform="translate(214 163) rotate(-17)" class="gb-av-eyes">
+        <rect
+          :x="isSmallOptical ? -22.5 : -20.5"
+          :y="isSmallOptical ? -20 : -17.5"
+          :width="isSmallOptical ? 17.5 : 15"
+          :height="isSmallOptical ? 39 : 34"
+          :rx="isSmallOptical ? 8.75 : 7.5"
+          fill="#101312"
+        />
+        <rect
+          :x="isSmallOptical ? 6 : 5.5"
+          :y="isSmallOptical ? -17.5 : -15.5"
+          :width="isSmallOptical ? 15.5 : 13.5"
+          :height="isSmallOptical ? 34.5 : 30"
+          :rx="isSmallOptical ? 7.75 : 6.75"
+          fill="#101312"
+        />
+      </g>
+
+      <!-- Signature Sweeping Dual Bodies with Curved Arc Separation & Emerald Fold -->
+      <g :mask="`url(#${uid}-sep)`">
+        <path
+          d="M295 246 C317 232 339 227 362 229 C401 232 422 267 422 319 V363 C422 383 407 397 387 397 H353 C352 341 333 289 295 246 Z"
+          :fill="`url(#${uid}-cb)`"
+        />
+        <path
+          d="M100 322 C100 267 137 231 184 226 C225 222 258 238 291 263 C330 293 351 339 353 396 C329 382 304 375 277 375 C250 375 229 385 206 393 C190 398 172 398 151 398 H135 C115 398 100 383 100 363 Z"
+          :fill="`url(#${uid}-mb)`"
+        />
+        <g :clip-path="`url(#${uid}-mc)`">
+          <path
+            d="M290 256 C326 286 347 329 352 379 L353 397 C329 382 304 375 277 375 C253 375 232 384 214 392 C219 348 238 302 267 273 C274 266 282 261 290 256 Z"
+            :fill="`url(#${uid}-mf)`"
+            opacity="0.95"
+          />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Evolved Single Kiko Mint Mascot (matches kiko-assistant-idle.svg) -->
+    <svg
+      v-else-if="spec.shape === 'kiko-mint'"
+      viewBox="0 0 48 48"
+      class="gb-av-svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient :id="`${uid}-km`" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#48E5B3" />
+          <stop offset="54%" stop-color="#27CC96" />
+          <stop offset="100%" stop-color="#15A678" />
+        </linearGradient>
+        <linearGradient :id="`${uid}-ks`" x1="24" y1="6" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M24 5.5 C35 5.5 42.5 12.6 42.5 24 C42.5 35.4 35 42.5 24 42.5 C13 42.5 5.5 35.4 5.5 24 C5.5 12.6 13 5.5 24 5.5 Z"
+        transform="rotate(-7 24 24)"
+        :fill="`url(#${uid}-km)`"
+        class="gb-av-shape"
+      />
+      <path
+        d="M24 5.5 C35 5.5 42.5 12.6 42.5 24 C42.5 35.4 35 42.5 24 42.5 C13 42.5 5.5 35.4 5.5 24 C5.5 12.6 13 5.5 24 5.5 Z"
+        transform="rotate(-7 24 24)"
+        :fill="`url(#${uid}-ks)`"
+      />
+      <g :transform="eyeTransform" class="gb-av-eyes">
+        <rect x="-5.4" y="-4.5" width="3.9" height="8.8" rx="1.95" fill="#101312" />
+        <rect x="2.1" y="-4.1" width="3.4" height="7.8" rx="1.7" fill="#101312" />
+      </g>
+    </svg>
+
+    <svg v-else viewBox="0 0 48 48" class="gb-av-svg" aria-hidden="true">
       <!-- Shape silhouette -->
       <circle
         v-if="spec.shape === 'circle'"
@@ -295,8 +432,20 @@ const eyeTransform = computed(() => {
   display: block;
   overflow: visible;
 }
-:global(:root[data-theme='light']) .gb-av-wrap.is-white .gb-av-shape {
-  stroke: rgba(0, 0, 0, 0.14);
+.kb-comp-h0 {
+  stop-color: var(--kb-brand-comp-h0, #f7f9f8);
+}
+.kb-comp-h1 {
+  stop-color: var(--kb-brand-comp-h1, #c6d0cc);
+}
+.kb-comp-b0 {
+  stop-color: var(--kb-brand-comp-b0, #f0f4f2);
+}
+.kb-comp-b1 {
+  stop-color: var(--kb-brand-comp-b1, #bac5c1);
+}
+.gb-av-wrap.is-white .gb-av-shape {
+  stroke: var(--kb-av-white-stroke, none);
   stroke-width: 1.5;
 }
 .gb-av-wrap.is-busy .gb-av-svg {

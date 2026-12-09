@@ -37,6 +37,10 @@ const naiveOverrides = computed(() =>
 function applyThemeAttr(mode: 'light' | 'dark') {
   if (typeof document !== 'undefined') {
     document.documentElement.dataset.theme = mode;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', mode === 'light' ? '#FFFFFF' : '#0E0E0E');
+    }
   }
   if (typeof window !== 'undefined') {
     window.localStorage.setItem('kikobot.theme.v2', mode);

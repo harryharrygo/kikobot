@@ -218,6 +218,10 @@ const expandedThink = ref<Record<string, boolean>>({});
 let unsubConvSSE: (() => void) | null = null;
 let loadGen = 0;
 
+const brandMarkSrc = computed(() =>
+  props.themeMode === 'light' ? '/brand/mark-light.svg?v=2' : '/brand/mark.svg?v=2',
+);
+
 // Primary pinned Bot (hero rounded-square tile at top center of sidebar, like Bailey)
 const primaryBot = computed<Bot | null>(
   () => props.bots.find((b) => b.is_default) || props.bots[0] || null,
@@ -1118,24 +1122,36 @@ onUnmounted(() => {
       class="gb-sidebar"
       :class="{ collapsed: sidebarCollapsed, 'mobile-open': mobileSidebarOpen }"
     >
-      <!-- Top Bar: Subtle collapse on left, Search circle + Plus circle on right -->
+      <!-- Top Bar: Collapse + KikoBot Brand Lockup on left, Search + Plus circles on right -->
       <div class="gb-sb-top">
-        <NTooltip placement="right">
-          <template #trigger>
-            <button
-              type="button"
-              class="gb-sb-collapse"
-              aria-label="收起侧栏"
-              @click="sidebarCollapsed = !sidebarCollapsed"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="4" width="18" height="16" rx="2.5" />
-                <line x1="9" y1="4" x2="9" y2="20" />
-              </svg>
-            </button>
-          </template>
-          收起侧栏
-        </NTooltip>
+        <div class="gb-sb-top-left">
+          <NTooltip placement="right">
+            <template #trigger>
+              <button
+                type="button"
+                class="gb-sb-collapse"
+                aria-label="收起侧栏"
+                @click="sidebarCollapsed = !sidebarCollapsed"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                  <line x1="9" y1="4" x2="9" y2="20" />
+                </svg>
+              </button>
+            </template>
+            收起侧栏
+          </NTooltip>
+
+          <button
+            type="button"
+            class="gb-sb-brand"
+            title="回到 Kiko 主对话"
+            @click="primaryBot && selectBot(primaryBot)"
+          >
+            <img :src="brandMarkSrc" alt="KikoBot" class="gb-sb-brand-logo" />
+            <span class="gb-sb-brand-name">KikoBot</span>
+          </button>
+        </div>
 
         <div class="gb-sb-top-btns">
           <NTooltip placement="bottom">
@@ -2295,6 +2311,41 @@ onUnmounted(() => {
 .gb-sb-collapse svg {
   width: 15px;
   height: 15px;
+}
+.gb-sb-top-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.gb-sb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  padding: 3px 6px 3px 3px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: var(--kb-text-primary);
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+.gb-sb-brand:hover {
+  background: var(--kb-bg-hover);
+}
+.gb-sb-brand-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: block;
+  flex-shrink: 0;
+}
+.gb-sb-brand-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--kb-text-primary);
+  line-height: 1;
 }
 .gb-sb-top-btns {
   display: flex;

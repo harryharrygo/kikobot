@@ -581,6 +581,7 @@ export interface SystemStatus {
 
 export const AVATAR_PRESETS = [
   'kiko',
+  'kiko-mint',
   'cn-v2-01',
   'cn-v2-02',
   'cn-v2-03',

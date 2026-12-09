@@ -50,6 +50,10 @@ const emit = defineEmits<{
   toggleTheme: [];
 }>();
 
+const brandMarkSrc = computed(() =>
+  props.themeMode === 'light' ? '/brand/mark-light.svg?v=2' : '/brand/mark.svg?v=2',
+);
+
 const enabledAgentCount = computed(() => props.agents.filter((a) => a.enabled).length);
 const connectedConnectorCount = computed(
   () => props.connectors.filter((c) => c.enabled && c.status === 'connected').length,
@@ -136,8 +140,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
           ← 返回对话
         </NButton>
         <div class="kb-sn-brand">
-          <img src="/brand/mark.svg" alt="KikoBot" class="kb-sn-logo" />
-          <div class="kb-sn-title">配置中心</div>
+          <img :src="brandMarkSrc" alt="KikoBot" class="kb-sn-logo" />
+          <div class="kb-sn-brand-text">
+            <div class="kb-sn-title">KikoBot 配置中心</div>
+            <div class="kb-sn-badge">本地 AI 伙伴客户端</div>
+          </div>
         </div>
         <div class="kb-sn-sub">管理干活的 Agent、模型、连接器、IM 渠道与本地运行时</div>
       </div>
@@ -208,6 +215,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
         v-else
         :status="systemStatus"
         :bots="bots"
+        :theme-mode="themeMode"
         @refresh="emit('refreshStatus')"
       />
     </section>
@@ -244,18 +252,28 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
   margin-top: 10px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 .kb-sn-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   flex-shrink: 0;
+  display: block;
+}
+.kb-sn-brand-text {
+  min-width: 0;
 }
 .kb-sn-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--kb-text-primary);
+}
+.kb-sn-badge {
+  font-size: 11px;
+  color: var(--kb-text-muted);
+  margin-top: 1px;
 }
 .kb-sn-sub {
   margin-top: 3px;

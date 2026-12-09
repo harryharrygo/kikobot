@@ -1,12 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { NButton, NCard, NEmpty, NTag } from 'naive-ui';
 import AgentIcon from '../components/AgentIcon.vue';
 import type { Bot, SystemStatus } from '../types';
 
-defineProps<{
+const props = defineProps<{
   status: SystemStatus | null;
   bots: Bot[];
+  themeMode?: 'light' | 'dark';
 }>();
+
+const brandMarkSrc = computed(() =>
+  props.themeMode === 'light' ? '/brand/mark-light.svg?v=2' : '/brand/mark.svg?v=2',
+);
 
 const emit = defineEmits<{ refresh: [] }>();
 </script>
@@ -14,11 +20,14 @@ const emit = defineEmits<{ refresh: [] }>();
 <template>
   <div class="kb-page">
     <div class="kb-page-header">
-      <div>
-        <h1 class="kb-page-title">运行状态与进程监控</h1>
-        <p class="kb-page-sub">
-          检查 Node.js、Pi 1.5.2 原生运行时，以及后台活跃的 Bot Pi 进程与干活的 Agent（ACP）会话池
-        </p>
+      <div class="kb-page-brand-head">
+        <img :src="brandMarkSrc" alt="KikoBot" class="kb-page-brand-logo" />
+        <div>
+          <h1 class="kb-page-title">运行状态与进程监控</h1>
+          <p class="kb-page-sub">
+            检查 Node.js、Pi 1.5.2 原生运行时，以及后台活跃的 Bot Pi 进程与干活的 Agent（ACP）会话池
+          </p>
+        </div>
       </div>
       <NButton secondary @click="emit('refresh')">刷新状态</NButton>
     </div>
@@ -142,7 +151,20 @@ const emit = defineEmits<{ refresh: [] }>();
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 16px;
   margin-bottom: 18px;
+}
+.kb-page-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.kb-page-brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: block;
 }
 .kb-page-title {
   margin: 0;
