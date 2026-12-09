@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="web/public/brand/mark.svg" alt="KikoBot Logo" height="52" />
+<img src="web/public/brand/mark.svg" alt="KikoBot Logo" width="88" height="88" />
 
 # KikoBot · 本地 AI 机器人客户端
 
-**默认内置机器人 Kiko，支持自由创建更多机器人；类 IM 聊天干活，每一个 Bot 都是一个真实独立的 Pi。**
+**以 Bot 为核心的本地 AI 伙伴客户端：哑光极简交互、ACP 接入本机 Codex / Claude Code / AGY / WorkBuddy 干活、一键登录连接器与免公网 IP IM 渠道。**
 
 </div>
 
@@ -20,6 +20,9 @@
 - **多话题 & 多机器人群聊**：
   - 单 Bot 默认主对话持续交流，也支持一键新建/切换独立话题（每个话题拥有独立的 Pi 原生会话）。
   - 支持拉多个 Bot 建群，共享群工作目录，输入 `@机器人名` 或 `@所有人` 协同干活，并支持受控的机器人间 `@` 接力协作。
+- **干活的 Agent（ACP 接入）**：通过标准 Agent Client Protocol（stdio JSON-RPC）直连本机 **Codex**、**Claude Code**、**AGY**、**WorkBuddy** 与自定义执行器；Bot 自动分配复杂任务，对话内嵌实时进度卡与交互式权限审批卡。
+- **一键登录连接器**：内置 GitHub（Web 设备登录）、Notion / Linear / Sentry / Atlassian（DCR + PKCE 一键授权）、Gmail / Slack（浏览器 OAuth）及扩展工具桥接，可按 Bot 独立授权。
+- **IM 接入渠道（免公网 IP）**：原生支持 **飞书 WebSocket**、**钉钉 Stream**、**企业微信智能机器人 WebSocket**、**Telegram 长轮询**，本地直连无需公网域名，外部聊天自动同步至对应 Bot 话题。
 - **本地模型中心、Skills & MCP 库**：支持 OpenAI Chat Completions / OpenAI Responses / Anthropic Messages 三协议与本地 Ollama，支持连通性测试；支持在线编辑或关联本地 `SKILL.md` 及 stdio / Streamable HTTP MCP Server。
 
 ## 快速开始

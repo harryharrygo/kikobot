@@ -1,51 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-108 -98 216 206" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="Kiko">
   <defs>
-    <linearGradient id="mint-body" x1="-70" y1="-70" x2="70" y2="75" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4CE6B4" />
-      <stop offset="0.52" stop-color="#25C795" />
-      <stop offset="1" stop-color="#14A377" />
+    <linearGradient id="ki-body" x1="34" y1="22" x2="94" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8E8ED"/>
     </linearGradient>
-
-    <linearGradient id="mint-rim" x1="0" y1="-70" x2="0" y2="20" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45" />
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    <linearGradient id="ki-mint" x1="82" y1="78" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3AF0B3"/>
+      <stop offset="100%" stop-color="#0FA977"/>
     </linearGradient>
-
-    <radialGradient id="floor-shadow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#0F172A" stop-opacity="0.14" />
-      <stop offset="1" stop-color="#0F172A" stop-opacity="0" />
-    </radialGradient>
-
-    <pattern id="led-matrix" width="10" height="10" patternUnits="userSpaceOnUse">
-      <circle cx="5" cy="5" r="1.15" fill="#064E3B" fill-opacity="0.09" />
-    </pattern>
-
-    <clipPath id="voxel-head-clip">
-      <rect x="-42" y="-70" width="84" height="140" rx="12" />
-      <rect x="-58" y="-56" width="116" height="112" rx="14" />
-      <rect x="-72" y="-42" width="144" height="84" rx="14" />
-      <rect x="-86" y="-22" width="172" height="44" rx="12" />
-    </clipPath>
-
-    <g id="voxel-body">
-      <ellipse cx="0" cy="86" rx="58" ry="10" fill="url(#floor-shadow)" />
-      <g clip-path="url(#voxel-head-clip)">
-        <rect x="-90" y="-76" width="180" height="152" fill="url(#mint-body)" />
-        <rect x="-90" y="-76" width="180" height="152" fill="url(#led-matrix)" />
-        <rect x="-90" y="-72" width="180" height="58" fill="url(#mint-rim)" />
-        <rect x="-86" y="54" width="172" height="22" fill="#0B7A58" fill-opacity="0.18" />
-      </g>
-    </g>
+    <mask id="ki-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#FFFFFF"/>
+      <circle cx="94" cy="92" r="17.5" fill="#000000"/>
+    </mask>
   </defs>
-  <g>
-      <use href="#voxel-body" />
-      <!-- Relaxed horizontal blinking eyes -->
-      <rect x="-42" y="-6" width="28" height="8" rx="4" fill="#18181B" />
-      <rect x="14" y="-6" width="28" height="8" rx="4" fill="#18181B" />
-      <!-- Subtle blush pixels -->
-      <rect x="-52" y="10" width="10" height="6" rx="3" fill="#059669" fill-opacity="0.35" />
-      <rect x="42" y="10" width="10" height="6" rx="3" fill="#059669" fill-opacity="0.35" />
-      <!-- Gentle mouth -->
-      <rect x="-8" y="21" width="16" height="8" rx="4" fill="#18181B" />
+  <g mask="url(#ki-cut)">
+    <path
+      d="M62 18 C90 18 108 35 108 64 C108 93 90 110 62 110 C34 110 17 93 17 64 C17 35 34 18 62 18 Z"
+      transform="rotate(-7 62.5 64)"
+      fill="url(#ki-body)"
+    />
   </g>
+  <g transform="translate(71 54) rotate(-22)">
+    <rect x="-12" y="-10.5" width="9" height="20" rx="4.5" fill="#101012"/>
+    <rect x="4.5" y="-9.5" width="7.8" height="17.5" rx="3.9" fill="#101012"/>
+  </g>
+  <circle cx="94" cy="92" r="13" fill="url(#ki-mint)"/>
+  <path
+    d="M94 84.5 C94.6 89.2 96.8 91.4 101.5 92 C96.8 92.6 94.6 94.8 94 99.5 C93.4 94.8 91.2 92.6 86.5 92 C91.2 91.4 93.4 89.2 94 84.5 Z"
+    fill="#FFFFFF"
+  />
 </svg>

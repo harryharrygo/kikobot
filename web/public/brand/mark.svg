@@ -1,64 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="260" height="214" viewBox="76 118 260 214"
-     fill="none" role="img" aria-labelledby="logo-title logo-desc">
-  <title id="logo-title">People Connection Logo</title>
-  <desc id="logo-desc">Two connected abstract people, with a mint green figure in front and a charcoal figure beside it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="kb-logo-title kb-logo-desc">
+  <title id="kb-logo-title">KikoBot Logo</title>
+  <desc id="kb-logo-desc">Deep obsidian squircle housing KikoBot's minimalist pure-white geometric companion with curious tilted eyes and a luminous emerald-mint AI spark badge.</desc>
 
   <defs>
-    <linearGradient id="people-green-head" x1="118" y1="119" x2="194" y2="195" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3BD8A5"/>
-      <stop offset="1" stop-color="#25C795"/>
+    <!-- Matte obsidian macOS squircle surface -->
+    <linearGradient id="kb-squircle-bg" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#26262B"/>
+      <stop offset="48%" stop-color="#141417"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
     </linearGradient>
 
-    <linearGradient id="people-green-body" x1="88" y1="208" x2="255" y2="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#39D6A2"/>
-      <stop offset="0.56" stop-color="#2BCF99"/>
-      <stop offset="1" stop-color="#20BD89"/>
+    <!-- Subtle top-lit anodized rim -->
+    <linearGradient id="kb-squircle-rim" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
     </linearGradient>
 
-    <linearGradient id="people-green-overlap" x1="190" y1="228" x2="252" y2="326" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#20B987"/>
-      <stop offset="0.58" stop-color="#159F73"/>
-      <stop offset="1" stop-color="#15966D"/>
+    <!-- Soft ambient studio halo behind character -->
+    <radialGradient id="kb-ambient-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(238 228) rotate(45) scale(215)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="68%" stop-color="#2CE0A4" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Sculptural pure-white ceramic character finish -->
+    <linearGradient id="kb-body-fill" x1="142" y1="108" x2="334" y2="388" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F5F5F7"/>
+      <stop offset="100%" stop-color="#E4E4EA"/>
     </linearGradient>
 
-    <linearGradient id="people-charcoal" x1="229" y1="202" x2="322" y2="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#242827"/>
-      <stop offset="1" stop-color="#101312"/>
+    <!-- Signature Kiko emerald-mint spark badge -->
+    <linearGradient id="kb-mint-badge" x1="330" y1="322" x2="402" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3EF2B6"/>
+      <stop offset="55%" stop-color="#1FD498"/>
+      <stop offset="100%" stop-color="#0EA875"/>
     </linearGradient>
 
-    <linearGradient id="people-charcoal-head" x1="226" y1="125" x2="292" y2="194" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#252928"/>
-      <stop offset="1" stop-color="#111413"/>
-    </linearGradient>
+    <!-- Soft drop shadow under white character for depth -->
+    <filter id="kb-char-shadow" x="68" y="84" width="372" height="372" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.54"/>
+    </filter>
 
-    <clipPath id="people-green-body-clip">
-      <path d="M77 275.5C77 235.8 103.1 208.6 136.4 204.5C164.8 201 189.1 212.3 212.7 229.1C244.2 251.5 261.8 287.2 263 329.3C246.7 319.2 227.6 313.1 208.2 313.1C188.9 313.1 173.3 320.7 157.1 326.3C145.4 330.3 132.8 330 117.1 330H101.8C87.9 330 77 319.2 77 305.2V275.5Z"/>
-    </clipPath>
-
-    <mask id="body-separation-mask" maskUnits="userSpaceOnUse" x="70" y="195" width="275" height="145">
-      <rect x="70" y="195" width="275" height="145" fill="#FFFFFF"/>
-      <path d="M216.2 220.1C246.1 244.7 263.4 282.5 265.1 329.2"
-            fill="none" stroke="#000000" stroke-width="4.2" stroke-linecap="round"/>
+    <!-- Clean crescent cutout where the bottom-right spark badge nests -->
+    <mask id="kb-body-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#FFFFFF"/>
+      <circle cx="362" cy="356" r="53" fill="#000000"/>
     </mask>
   </defs>
 
-  <!-- Heads -->
-  <circle cx="259.6" cy="160.2" r="37.8" fill="url(#people-charcoal-head)"/>
-  <circle cx="156.6" cy="157.1" r="38.2" fill="url(#people-green-head)"/>
+  <!-- Outer Obsidian Squircle Container -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#kb-squircle-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#kb-ambient-glow)"/>
+  <rect x="18" y="18" width="476" height="476" rx="110" stroke="url(#kb-squircle-rim)" stroke-width="4"/>
 
-  <!-- Bodies: the mask keeps the divider transparent on every background -->
-  <g mask="url(#body-separation-mask)">
-    <path d="M219.2 219.2C237.2 208.2 254.4 203.8 273.4 204.6C309.3 206.1 334.7 235.3 334.7 274.7V305.1C334.7 319.1 324.1 329.5 310.2 329.5H267.1C266.1 288.2 251.1 251.8 219.2 219.2Z"
-          fill="url(#people-charcoal)"/>
+  <!-- Optically Centered Minimalist Organic Character Silhouette -->
+  <g filter="url(#kb-char-shadow)">
+    <g mask="url(#kb-body-cutout)">
+      <path
+        d="M244 108 C332 108 388 160 388 250 C388 340 332 392 244 392 C156 392 102 340 102 250 C102 160 156 108 244 108 Z"
+        transform="rotate(-7 245 250)"
+        fill="url(#kb-body-fill)"
+      />
+    </g>
 
-    <path d="M77 275.5C77 235.8 103.1 208.6 136.4 204.5C164.8 201 189.1 212.3 212.7 229.1C244.2 251.5 261.8 287.2 263 329.3C246.7 319.2 227.6 313.1 208.2 313.1C188.9 313.1 173.3 320.7 157.1 326.3C145.4 330.3 132.8 330 117.1 330H101.8C87.9 330 77 319.2 77 305.2V275.5Z"
-          fill="url(#people-green-body)"/>
-
-    <!-- Subtle emerald shading that gives the front figure depth -->
-    <g clip-path="url(#people-green-body-clip)">
-      <path d="M212.2 224.1C240.2 246.2 258.6 280.1 262.5 316.7L263 330C246.7 319.2 227.6 313.1 208.2 313.1C190.6 313.1 175.5 319.8 162.7 325.9C165.7 292.5 179.3 258.5 199.1 237.6C203.2 233.2 207.6 228.7 212.2 224.1Z"
-            fill="url(#people-green-overlap)" opacity="0.94"/>
+    <!-- Expressive tilted obsidian pill eyes (curious up-right gaze with subtle 3D perspective) -->
+    <g transform="translate(271 218) rotate(-22)">
+      <rect x="-38" y="-33" width="28" height="62" rx="14" fill="#101012"/>
+      <rect x="14" y="-30" width="24" height="54" rx="12" fill="#101012"/>
     </g>
   </g>
+
+  <!-- Signature Kiko Luminous Emerald-Mint AI Spark Badge -->
+  <circle cx="362" cy="356" r="41" fill="url(#kb-mint-badge)"/>
+  <circle cx="362" cy="356" r="40" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+  <path
+    d="M362 333 C363.7 347 371 354.3 385 356 C371 357.7 363.7 365 362 379 C360.3 365 353 357.7 339 356 C353 354.3 360.3 347 362 333 Z"
+    fill="#FFFFFF"
+  />
 </svg>

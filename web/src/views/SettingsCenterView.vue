@@ -135,7 +135,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
         <NButton size="small" quaternary class="kb-back-btn" @click="emit('back')">
           ← 返回对话
         </NButton>
-        <div class="kb-sn-title">配置中心</div>
+        <div class="kb-sn-brand">
+          <img src="/brand/mark.svg" alt="KikoBot" class="kb-sn-logo" />
+          <div class="kb-sn-title">配置中心</div>
+        </div>
         <div class="kb-sn-sub">管理干活的 Agent、模型、连接器、IM 渠道与本地运行时</div>
       </div>
 
@@ -237,8 +240,19 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
   margin-left: -6px;
   font-weight: 600;
 }
+.kb-sn-brand {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.kb-sn-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
 .kb-sn-title {
-  margin-top: 8px;
   font-size: 17px;
   font-weight: 700;
   color: var(--kb-text-primary);
